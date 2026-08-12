@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore and forecast the YouTube growth of MrBeast and ZackDFilms.">
+  <title>Creator Trajectory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Youtuber Subscriber Prediction home">
+      <span>Youtuber Subscriber Prediction</span>
+    </a>
+    <span class="author-name">Alvin Chen</span>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="explorer">
+      <aside class="predictor-panel" aria-labelledby="predictor-title">
+        <p class="eyebrow">Build a scenario</p>
+        <h1 id="predictor-title">Predict the next milestone.</h1>
+        <p class="panel-intro">Choose a creator, a future year, and the annual pace you think they can sustain.</p>
+
+        <form id="prediction-form">
+          <label for="creator">Creator</label>
+          <div class="selected-channel" id="selected-channel" aria-hidden="true">
+            <img class="creator-photo creator-photo-small logo-image" src="assets/mrbeast-logo.png" alt="">
+            <span><strong>MrBeast</strong><small>Forecast baseline: 2026</small></span>
+          </div>
+          <div class="select-wrap">
+            <select id="creator" name="creator">
+              <option value="MrBeast">MrBeast</option>
+              <option value="ZackDFilms">ZackDFilms</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div>
+              <label for="target-year">Target year</label>
+              <input id="target-year" name="target-year" type="number" min="2027" step="1" value="2029" required>
+            </div>
+            <div>
+              <label for="growth-rate">Annual growth</label>
+              <div class="suffix-field">
+                <input id="growth-rate" name="growth-rate" type="number" min="-99" max="500" step="0.1" value="18" required>
+                <span>%</span>
+              </div>
+            </div>
+          </div>
+
+          <label for="engagement">Engagement multiplier <span class="optional">Optional</span></label>
+          <div class="suffix-field">
+            <input id="engagement" name="engagement" type="number" min="0" max="500" step="0.1" placeholder="Use latest rate">
+            <span>×</span>
+          </div>
+          <p class="field-note">Combined likes + comments per subscriber. Leave blank to blend your growth assumption with each metric’s recent trend.</p>
+
+          <button type="submit">Run prediction <span aria-hidden="true">→</span></button>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+        </form>
+      </aside>
+
+      <section class="dashboard" aria-live="polite">
+        <div class="dashboard-heading">
+          <div>
+            <p class="eyebrow">Forecast dashboard</p>
+            <div class="creator-title-row"><img id="dashboard-portrait" class="creator-photo logo-image" src="assets/mrbeast-logo.png" alt="MrBeast channel logo"><h2><span id="dashboard-creator">MrBeast</span> could reach <span id="hero-subs">—</span></h2></div>
+            <p id="scenario-summary">Set your assumptions to explore a possible future.</p>
+          </div>
+          <div class="creator-toggle" role="group" aria-label="Choose chart creator">
+            <button class="toggle active" type="button" data-creator="MrBeast" aria-pressed="true"><img class="mini-avatar mini-logo" src="assets/mrbeast-logo.png" alt="">MrBeast</button>
+            <button class="toggle" type="button" data-creator="ZackDFilms" aria-pressed="false"><img class="mini-avatar" src="assets/zackdfilms.jpg" alt="">ZackDFilms</button>
+          </div>
+        </div>
+
+        <section class="creator-info" aria-label="Selected creator information">
+          <div class="creator-info-heading">
+            <p class="eyebrow">Creator profile</p>
+            <p id="creator-description">American YouTuber known for large-scale challenges, giveaways, and philanthropy.</p>
+          </div>
+          <dl>
+            <div><dt>Real name</dt><dd id="info-name">James Stephen “Jimmy” Donaldson</dd></div>
+            <div><dt>Birthday</dt><dd id="info-birthday">May 7, 1998</dd></div>
+            <div><dt>From</dt><dd id="info-origin">Wichita, Kansas, USA</dd></div>
+            <div><dt>Channel started</dt><dd id="info-started">2012</dd></div>
+          </dl>
+        </section>
+
+        <div class="metric-grid">
+          <button type="button" class="metric-card main-metric is-selected" data-metric="subscribers" aria-pressed="true">
+            <p><span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.2"/><path d="M3.5 19c.5-4 2.3-6 5.5-6s5 2 5.5 6M14 14c3.5-.8 5.7.9 6.3 4"/></svg></span>Subscribers</p>
+            <div class="metric-comparison">
+              <div><span>Current · <b id="current-subs-year">—</b></span><strong id="current-subs">—</strong></div>
+              <i aria-hidden="true">→</i>
+              <div><span>Predicted · <b id="predicted-subs-year">—</b></span><strong id="projected-subs">—</strong></div>
+            </div>
+          </button>
+          <button type="button" class="metric-card" data-metric="likes" aria-pressed="false">
+            <p><span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 10.5 11 4c.7-1.3 2.7-.7 2.5.8L13 9h5.5c1.4 0 2.4 1.3 2 2.6l-1.8 6A2 2 0 0 1 16.8 19H7.5M3.5 10h4v9h-4z"/></svg></span>Likes</p>
+            <div class="metric-comparison">
+              <div><span>Current · <b id="current-likes-year">—</b></span><strong id="current-likes">—</strong></div>
+              <i aria-hidden="true">→</i>
+              <div><span>Predicted · <b id="predicted-likes-year">—</b></span><strong id="projected-likes">—</strong></div>
+            </div>
+          </button>
+          <button type="button" class="metric-card" data-metric="comments" aria-pressed="false">
+            <p><span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4z"/><path d="M8 9h8M8 13h5"/></svg></span>Comments</p>
+            <div class="metric-comparison">
+              <div><span>Current · <b id="current-comments-year">—</b></span><strong id="current-comments">—</strong></div>
+              <i aria-hidden="true">→</i>
+              <div><span>Predicted · <b id="predicted-comments-year">—</b></span><strong id="projected-comments">—</strong></div>
+            </div>
+          </button>
+        </div>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h3 id="chart-title">Subscriber trajectory</h3>
+              <p>Historical counts and your custom forecast</p>
+            </div>
+            <div class="legend" aria-label="Chart legend">
+              <span><i class="dot historical"></i> Historical</span>
+              <span><i class="dot forecast"></i> Forecast</span>
+            </div>
+          </div>
+          <div id="chart" class="chart" role="img" aria-label="Subscriber trajectory line chart"></div>
+          <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+        </article>
+      </section>
+    </section>
+
+    <section class="comparison-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Compare the curves</p>
+          <h2>Two creators. Two very different climbs.</h2>
+        </div>
+        <p>The dataset shows a long breakout arc for MrBeast and a shorter, sharper rise for ZackDFilms. Hover over each row to reveal the yearly figures.</p>
+      </div>
+      <div id="comparison" class="comparison-chart" aria-label="Creator subscriber comparison"></div>
+    </section>
+
+  </main>
+
+  <footer><span>Creator Trajectory</span><span>Dataset through 2026 · Educational forecasting project · Creator images belong to their respective owners</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
